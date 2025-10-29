@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONG - Nossos Projetos</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+    <header class="container">
+        <div class="logo">
+            <a href="index.html"><h1>Logo da ONG</h1></a>
+        </div>
+        <nav>
+            <button class="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false">&#9776;</button>
+            <ul class="menu-principal">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="projetos.html" aria-current="page">Projetos</a></li>
+                <li><a href="cadastro.html">Seja Voluntário</a></li>
+            </ul>
+        </nav>
+        
+        <div class="theme-switch" role="switch" aria-checked="false" tabindex="0" aria-label="Alternar modo de cor">
+            <span class="theme-switch__label" aria-hidden="true">Tema</span>
+            <div class="theme-switch__track">
+                <div class="theme-switch__knob"></div>
+            </div>
+        </div>
+
+    </header>
+
+    <main class="container">
+        <h2>Nossos Projetos</h2>
+        <p>Conheça as iniciativas que estamos movendo com a ajuda de nossos voluntários.</p>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="imagens/projeto1.jpg" alt="Projeto de Reflorestamento" class="card-img">
+                    <div class="card-body">
+                        <span class="badge badge-secondary">Meio Ambiente</span>
+                        <h3 class="card-title">Reflorestamento Local</h3>
+                        <p class="card-text">Nosso projeto foca em plantar 1.000 novas árvores na bacia do rio local para recuperar a mata ciliar.</p>
+                        <a href="#" class="btn btn-primary">Saiba Mais</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="imagens/projeto2.jpg" alt="Projeto de Educação" class="card-img">
+                    <div class="card-body">
+                        <span class="badge badge-primary">Educação</span>
+                        <h3 class="card-title">Reforço Escolar</h3>
+                        <p class="card-text">Aulas de reforço gratuitas de matemática e português para crianças da comunidade.</p>
+                        <a href="#" class="btn btn-primary">Saiba Mais</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="imagens/projeto3.jpg" alt="Projeto de Alimentos" class="card-img">
+                    <div class="card-body">
+                        <span class="badge badge-secondary">Social</span>
+                        <h3 class="card-title">Banco de Alimentos</h3>
+                        <p class="card-text">Coleta e distribuição de cestas básicas para famílias em situação de vulnerabilidade.</p>
+                        <a href="#" class="btn btn-primary">Saiba Mais</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="js/main.js"></script>           
+    <script src="js/validation.js"></script>   
+    <script src="js/accessibility.js"></script> <script src="js/spa-router.js"></script>   
+
+</body>
+</html>

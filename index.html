@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONG - Página Inicial</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+    <header class="container">
+        <div class="logo">
+            <a href="index.html"><h1>Logo da ONG</h1></a>
+        </div>
+        <nav>
+            <button class="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false">&#9776;</button>
+            <ul class="menu-principal">
+                <li><a href="index.html" aria-current="page">Início</a></li>
+                <li><a href="projetos.html">Projetos</a></li>
+                <li><a href="cadastro.html">Seja Voluntário</a></li>
+            </ul>
+        </nav>
+        
+        <div class="theme-switch" role="switch" aria-checked="false" tabindex="0" aria-label="Alternar modo de cor">
+            <span class="theme-switch__label" aria-hidden="true">Tema</span>
+            <div class="theme-switch__track">
+                <div class="theme-switch__knob"></div>
+            </div>
+        </div>
+
+    </header>
+
+    <main class="container">
+        <h2>Bem-vindo à nossa ONG</h2>
+        <p>Este é o conteúdo da sua página inicial. Você pode adicionar mais informações sobre a missão, visão e valores da organização aqui.</p>
+        <br>
+        <a href="projetos.html" class="btn btn-primary">Conheça Nossos Projetos</a>
+    </main>
+    
+    <script src="js/main.js"></script>           
+    <script src="js/validation.js"></script>   
+    <script src="js/accessibility.js"></script> <script src="js/spa-router.js"></script>   
+
+</body>
+</html>

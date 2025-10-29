@@ -1,0 +1,96 @@
+/* =========================================
+   1. CSS ORGANIZACIONAL E SISTEMA DE DESIGN
+   Arquivo: global.css
+   ========================================= */
+
+/* --- 1.1 Reset Básico --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+    /* Isso facilita o trabalho com larguras e paddings */
+}
+
+/* --- 1.2 Variáveis CSS (Sistema de Design) --- */
+:root {
+    /* Paleta de Cores (AJUSTADA P/ ACESSIBILIDADE WCAG AA) */
+    --cor-primaria: #0056b3;     /* Azul + Escuro (Contraste 5.61:1) */
+    --cor-primaria-light: #cce0ff; /* Light p/ focus */
+    --cor-primaria-dark: #004494;   /* Dark p/ hover */
+    --cor-secundaria: #28a745;
+    --cor-fundo: #f8f9fa;
+    --cor-texto: #333;
+    --cor-borda: #dee2e6;
+    --cor-branca: #FFFFFF;
+
+    /* Tipografia (Exigência da Entrega II) */
+    --fonte-principal: 'Arial', sans-serif;
+    --tamanho-base: 16px; 
+    --tamanho-h1: 2.5rem;   
+    --tamanho-h2: 2rem;     
+    --tamanho-h3: 1.75rem;  
+    --tamanho-p: 1rem;
+    
+    /* Espaçamentos modulares */
+    --spacing-small: 8px;
+    --spacing-medium: 16px;
+    --spacing-large: 32px;
+}
+
+/* --- 1.3 Estilos Globais e Tipografia --- */
+body {
+    font-family: var(--fonte-principal);
+    font-size: var(--tamanho-base);
+    line-height: 1.6;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--cor-primaria);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: var(--cor-primaria-dark);
+}
+
+/* Classes utilitárias (Container) */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+/* =========================================
+   ENTREGA IV - ACESSIBILIDADE (MODO ESCURO)
+   Arquivo: global.css
+   ========================================= */
+
+body.dark-mode {
+    /* Paleta de Cores Invertida */
+    --cor-fundo: #121212;     /* Fundo escuro */
+    --cor-texto: #e0e0e0;     /* Texto claro */
+    --cor-borda: #444;       /* Bordas mais claras */
+    --cor-branca: #222;       /* Cor de fundo dos "cards" e "inputs" */
+
+    /* Cores Primárias Reajustadas para contraste no escuro */
+    --cor-primaria: #42a5f5;     /* Um azul mais claro para ler no escuro */
+    --cor-primaria-light: #333; /* Fundo do hover dos links */
+    --cor-primaria-dark: #90caf9;   /* Cor do texto no hover */
+}
+
+/* Ajuste fino para links no modo escuro */
+body.dark-mode a {
+    color: var(--cor-primaria);
+}
+
+body.dark-mode a:hover {
+    color: var(--cor-primaria-dark);
+}

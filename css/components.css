@@ -1,0 +1,257 @@
+/* =========================================
+   3. COMPONENTES DE INTERFACE (ENTREGA II)
+   Arquivo: components.css
+   Estilos para: Botões, Formulários, Cards
+   ========================================= */
+
+/* --- 3.1 Estilos de Formulário --- */
+
+/* Agrupa o rótulo (label) e o campo (input) */
+.form-group {
+    margin-bottom: 1.5rem; /* Espaçamento entre os campos */
+}
+
+.form-group label {
+    display: block; /* Faz o rótulo ocupar uma linha inteira */
+    font-weight: 600;
+    margin-bottom: 0.5rem; /* Espaço entre o rótulo e o campo */
+    color: var(--cor-texto);
+}
+
+/* Estilo geral para campos de texto, e-mail, telefone, etc. */
+.form-control {
+    width: 100%; /* Ocupa 100% da largura disponível */
+    padding: 0.75rem; /* Espaçamento interno */
+    font-size: 1rem;
+    color: var(--cor-texto);
+    background-color: var(--cor-branca);
+    border: 1px solid var(--cor-borda);
+    border-radius: 5px; /* Bordas arredondadas */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efeito :focus (quando o usuário clica no campo) */
+.form-control:focus {
+    outline: none; /* Remove a borda padrão feia */
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px var(--cor-primaria-light); /* Efeito de "brilho" */
+}
+
+/* --- 3.2 Estilos de Botão (Exigência da Entrega II) --- */
+
+.btn {
+    display: inline-block; /* Permite definir padding e margin */
+    font-weight: 600;
+    text-align: center;
+    vertical-align: middle;
+    cursor: pointer;
+    border: 1px solid transparent;
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+    border-radius: 5px;
+    text-decoration: none; /* Remove sublinhado (caso seja um <a>) */
+    transition: all 0.3s ease;
+}
+
+/* Botão Primário (Azul) */
+.btn-primary {
+    color: var(--cor-branca);
+    background-color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+}
+
+/* Estado :hover (mouse em cima) */
+.btn-primary:hover {
+    color: var(--cor-branca);
+    background-color: var(--cor-primaria-dark);
+    border-color: var(--cor-primaria-dark);
+    text-decoration: none;
+}
+
+/* Estado :focus (navegação por teclado) */
+.btn-primary:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--cor-primaria-light);
+}
+
+/* Estado :active (momento do clique) */
+.btn-primary:active {
+    transform: translateY(1px); /* Efeito de "pressionar" */
+}
+
+/* Estado :disabled (botão desabilitado) */
+.btn-primary:disabled {
+    background-color: #a0a0a0;
+    border-color: #a0a0a0;
+    cursor: not-allowed;
+}
+/* --- 3.3 Estilos de Card (para projetos) --- */
+
+.card {
+    background-color: var(--cor-branca);
+    border: 1px solid var(--cor-borda);
+    border-radius: 5px;
+    margin-bottom: 30px; /* Espaço entre os cards (na vertical) */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* Sombra suave */
+    overflow: hidden; /* Garante que a imagem não vaze */
+    
+    /* Garantia de altura uniforme em uma .row */
+    display: flex; 
+    flex-direction: column;
+}
+
+.card-img {
+    width: 100%;
+    height: 200px; /* Altura fixa para a imagem */
+    object-fit: cover; /* Faz a imagem cobrir o espaço sem distorcer */
+}
+
+.card-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Faz o corpo do card crescer para preencher o espaço */
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.card-text {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    flex-grow: 1; /* Empurra o botão para baixo */
+}
+
+/* --- 3.4 Estilos de Badge (para categorias) --- */
+
+.badge {
+    display: inline-block;
+    padding: 0.25em 0.6em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: 0.25rem;
+    margin-right: 5px;
+    margin-bottom: 10px;
+}
+
+/* Cor Padrão (azul) */
+.badge-primary {
+    color: var(--cor-branca);
+    background-color: var(--cor-primaria);
+}
+
+/* Cor Secundária (verde) */
+.badge-secondary {
+    color: var(--cor-branca);
+    background-color: var(--cor-secundaria);
+}
+/* --- 3.5 Estilos de Alerta (Feedback - Entrega II) --- */
+
+.alert {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+/* Alerta de Sucesso (Verde) */
+.alert-success {
+    color: #155724; /* Texto verde escuro */
+    background-color: #d4edda; /* Fundo verde claro */
+    border-color: #c3e6cb;
+}
+
+/* Alerta de Perigo/Erro (Vermelho) */
+.alert-danger {
+    color: #721c24; /* Texto vermelho escuro */
+    background-color: #f8d7da; /* Fundo vermelho claro */
+    border-color: #f5c6cb;
+}
+/* =========================================
+   ENTREGA IV - ACESSIBILIDADE (MODO ESCURO)
+   Arquivo: components.css
+   ========================================= */
+
+/* --- Estilo do Botão Switch (Modo Escuro) --- */
+.theme-switch {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    margin-left: 20px; /* Espaço entre o menu e o switch */
+}
+
+.theme-switch__label {
+    margin-right: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.theme-switch__track {
+    width: 40px;
+    height: 20px;
+    background: #ccc;
+    border-radius: 10px;
+    position: relative;
+    transition: background-color 0.3s ease;
+}
+
+.theme-switch__knob {
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.3s ease;
+}
+
+/* --- Estilo ATIVO do Switch --- */
+body.dark-mode .theme-switch__track {
+    background-color: var(--cor-primaria);
+}
+
+body.dark-mode .theme-switch__knob {
+    transform: translateX(20px); /* Move o botão para a direita */
+}
+
+
+/* --- Ajustes de Componentes para Modo Escuro --- */
+
+/* Ajusta formulários */
+body.dark-mode .form-control {
+    background-color: var(--cor-branca); /* Fundo do input (ex: #222) */
+    color: var(--cor-texto);
+    border-color: var(--cor-borda);
+}
+
+body.dark-mode .form-control:focus {
+    box-shadow: 0 0 0 3px rgba(66, 165, 245, 0.3); /* Sombra do focus azul claro */
+}
+
+/* Ajusta Cards */
+body.dark-mode .card {
+    background-color: var(--cor-branca);
+    border-color: var(--cor-borda);
+}
+
+/* Ajusta Alertas */
+body.dark-mode .alert-success {
+    color: #c3e6cb;
+    background-color: #1e4620;
+    border-color: #2a6831;
+}
+
+body.dark-mode .alert-danger {
+    color: #f5c6cb;
+    background-color: #5a1a1f;
+    border-color: #721c24;
+}

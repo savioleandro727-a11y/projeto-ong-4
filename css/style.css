@@ -1,0 +1,223 @@
+/* Reset CSS Básico: Garante consistência entre navegadores */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Isso facilita o trabalho com larguras e paddings */
+}
+
+body {
+    font-family: 'Arial', sans-serif; /* Define uma fonte base */
+    line-height: 1.6; /* Espaçamento entre linhas */
+    background-color: var(--cor-fundo-neutra); /* Usa uma variável de cor */
+    color: var(--cor-texto-principal); /* Usa uma variável de cor */
+}
+
+/* Variáveis CSS para o Sistema de Design */
+:root {
+    /* Cores */
+    --cor-primaria-dark: #1A5276;    /* Azul Escuro (Para cabeçalhos, botões) */
+    --cor-primaria-medium: #2C7EBB;  /* Azul Médio */
+    --cor-primaria-light: #5B9BD5;   /* Azul Claro */
+
+    --cor-secundaria-dark: #D4AC02;   /* Amarelo Ouro (Para destaques) */
+    --cor-secundaria-medium: #F4D03F; /* Amarelo Médio */
+    --cor-secundaria-light: #FCF3CF;  /* Amarelo Claro */
+
+    --cor-neutra-dark: #333;         /* Cinza Escuro (Texto principal) */
+    --cor-neutra-medium: #777;       /* Cinza Médio (Texto secundário) */
+    --cor-neutra-light: #EEE;        /* Cinza Claro (Bordas, fundos sutis) */
+    --cor-fundo-neutra: #F8F8F8;     /* Fundo geral da página */
+    --cor-texto-principal: #333;
+    --cor-texto-secundaria: #555;
+    --cor-erro: #D9534F; /* Vermelho para validação de formulários */
+
+    /* Tamanhos de Fonte (com unidades relativas para responsividade) */
+    --fonte-pequena: 0.8em;  /* Equivalente a ~12.8px se base for 16px */
+    --fonte-base: 1em;       /* Equivalente a 16px */
+    --fonte-media: 1.5em;    /* Equivalente a 24px */
+    --fonte-grande: 2em;     /* Equivalente a 32px */
+    --fonte-extra-grande: 3em; /* Equivalente a 48px */
+    --fonte-hero: 4em;       /* Equivalente a 64px */
+
+    /* Espaçamentos e Border-radius */
+    --spacing-small: 0.5em;
+    --spacing-medium: 1em;
+    --spacing-large: 1.5em;
+    --border-radius: 5px;
+}
+
+/* Estilos básicos para o corpo do texto */
+h1, h2, h3, h4, h5, h6 {
+    margin-bottom: var(--spacing-medium);
+    color: var(--cor-primaria-dark);
+}
+
+h1 { font-size: var(--fonte-hero); }
+h2 { font-size: var(--fonte-extra-grande); }
+h3 { font-size: var(--fonte-grande); }
+h4 { font-size: var(--fonte-media); }
+p { margin-bottom: var(--spacing-medium); }
+ul { margin-left: var(--spacing-large); margin-bottom: var(--spacing-medium); }
+li { margin-bottom: var(--spacing-small); }
+a { color: var(--cor-primaria-medium); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Estilo para imagens */
+img {
+    max-width: 100%; /* Garante que imagens não extravasem seu contêiner */
+    height: auto; /* Mantém a proporção da imagem */
+    display: block; /* Remove espaço extra abaixo da imagem */
+    margin-bottom: var(--spacing-medium);
+    border-radius: var(--border-radius);
+}
+/* Container principal com CSS Grid para o layout básico */
+body {
+    display: grid;
+    grid-template-areas: 
+        "header"
+        "main"
+        "footer";
+    grid-template-rows: auto 1fr auto; /* header e footer com altura automática, main ocupando o espaço restante */
+    min-height: 100vh; /* Garante que o body ocupe a altura total da viewport */
+    gap: 0; /* Remove qualquer espaço entre as áreas (o padding será interno) */
+}
+
+header {
+    grid-area: header;
+    background-color: var(--cor-primaria-dark);
+    color: white;
+    padding: var(--spacing-large) var(--spacing-medium);
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+header h1 {
+    color: white; /* Garante que o título seja branco no cabeçalho escuro */
+    margin-bottom: var(--spacing-small);
+    font-size: var(--fonte-extra-grande);
+}
+
+main {
+    grid-area: main;
+    padding: var(--spacing-large) var(--spacing-medium);
+    max-width: 1200px; /* Limita a largura do conteúdo principal */
+    margin: 0 auto; /* Centraliza o conteúdo principal na página */
+}
+
+footer {
+    grid-area: footer;
+    background-color: var(--cor-neutra-dark);
+    color: var(--cor-neutra-light);
+    text-align: center;
+    padding: var(--spacing-large) var(--spacing-medium);
+    font-size: var(--fonte-pequena);
+}
+
+footer p {
+    margin-bottom: var(--spacing-small);
+}
+
+footer a {
+    color: var(--cor-primaria-light);
+}
+
+/* Estilo para as seções internas do main */
+section {
+    background-color: white;
+    padding: var(--spacing-large);
+    margin-bottom: var(--spacing-large);
+    border-radius: var(--border-radius);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+/* Navegação (Menu Principal) com Flexbox */
+nav ul {
+    list-style: none; /* Remove os marcadores de lista padrão */
+    display: flex; /* Transforma a lista em um container Flexbox */
+    justify-content: center; /* Centraliza os itens do menu horizontalmente */
+    padding: 0;
+    margin: 0;
+    flex-wrap: wrap; /* Permite que os itens quebrem linha se não houver espaço */
+}
+
+nav ul li {
+    margin: 0 var(--spacing-medium); /* Espaçamento entre os itens do menu */
+}
+
+nav ul li a {
+    color: white; /* Cor do texto dos links no menu */
+    text-decoration: none; /* Remove o sublinhado padrão dos links */
+    padding: var(--spacing-small) var(--spacing-medium);
+    display: block; /* Transforma o link em um bloco para o padding funcionar bem */
+    border-radius: var(--border-radius);
+    transition: background-color 0.3s ease; /* Transição suave para o hover */
+}
+
+/* Efeitos interativos para os links da navegação */
+nav ul li a:hover,
+nav ul li a:focus { /* hover para mouse, focus para teclado (acessibilidade) */
+    background-color: var(--cor-primaria-light);
+    color: var(--cor-primaria-dark);
+}
+
+nav ul li a[aria-current="page"] { /* Estilo para a página atual */
+    background-color: var(--cor-secundaria-medium);
+    color: var(--cor-primaria-dark);
+    font-weight: bold;
+}
+
+/* Ocultar o menu hambúrguer por padrão em desktop */
+.menu-toggle {
+    display: none; 
+    cursor: pointer;
+    font-size: 2em;
+    color: white;
+    background: none;
+    border: none;
+    padding: var(--spacing-small);
+}
+
+/* Ocultar o texto "ONG Vidas Conectadas" do h1 em telas pequenas para liberar espaço para o menu toggle */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: var(--fonte-media); /* Reduz o tamanho da fonte do h1 no cabeçalho */
+        display: none; /* Oculta o título principal do header em telas pequenas, para o menu hambúrguer ter mais espaço */
+    }
+
+    /* Mostrar o menu toggle e organizar o header para telas pequenas */
+    header {
+        display: flex; /* Transforma o header em Flexbox */
+        justify-content: space-between; /* Espaço entre o título (se visível) e o menu toggle */
+        align-items: center; /* Alinha verticalmente */
+    }
+
+    .menu-toggle {
+        display: block; /* Mostra o ícone do hambúrguer */
+        order: 1; /* Garante que o toggle fique à direita se tiver título */
+    }
+
+    nav ul {
+        flex-direction: column; /* Itens do menu verticalmente */
+        position: absolute; /* Posiciona o menu fora do fluxo */
+        top: 100px; /* Ajuste para ficar abaixo do cabeçalho */
+        left: 0;
+        width: 100%;
+        background-color: var(--cor-primaria-dark);
+        border-top: 1px solid var(--cor-primaria-light);
+        display: none; /* Oculta o menu por padrão no mobile, será mostrado via JS */
+        z-index: 1000; /* Garante que o menu fique por cima de outros elementos */
+    }
+
+    nav ul li {
+        margin: 0;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    nav ul li:last-child {
+        border-bottom: none;
+    }
+
+    nav ul li a {
+        padding: var(--spacing-medium) var(--spacing-large);
+    }
+}
